@@ -1,0 +1,403 @@
+/* =====================================================
+   GLOBAL / BASE
+===================================================== */
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding-top: 120px;
+
+  background:
+    radial-gradient(circle at top left, rgba(227, 231, 12, 0.856), transparent 40%),
+    radial-gradient(circle at bottom right, rgba(233, 25, 233, 0.822), transparent 40%),
+    linear-gradient(135deg, #0f2027, #203a43, #0ba8eb);
+
+  color: #f1f5f9;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+  display: flex;
+  flex-direction: column;
+
+}
+
+/* =====================================================
+   HEADER
+===================================================== */
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+
+  padding: 18px 0;
+  text-align: center;
+
+  background: rgba(20, 30, 40, 0.75);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 26px;
+  letter-spacing: 1px;
+  background: linear-gradient(90deg, #38bdf8, #a78bfa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.main-title {
+  font-size: 32px;
+  font-weight: 800;
+  color: #ecf0f1;
+  margin: 0;
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.3),
+               0 0 10px rgba(255, 255, 255, 0.2);
+  animation: pulse 2s infinite ease-in-out;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.3),
+                 0 0 10px rgba(255, 255, 255, 0.2);
+  }
+  50% {
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5),
+                 0 0 20px rgba(255, 255, 255, 0.4);
+  }
+}
+
+/* =====================================================
+   SEARCH BAR
+===================================================== */
+.search-bar-container {
+  position: fixed;
+  top: 90px;
+  width: 100%;
+  text-align: center;
+  z-index: 99;
+}
+
+#toolSearch {
+  padding: 12px 20px;
+  font-size: 16px;
+  width: 80%;
+  max-width: 400px;
+  border-radius: 25px;
+  border: 1px solid #7f8c8d;
+  background-color: #2c3e50;
+  color: #ecf0f1;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  outline: none;
+  transition: 0.3s ease;
+}
+
+#toolSearch:focus {
+  border-color: #2980b9;
+  box-shadow: 0 4px 12px rgba(41, 128, 185, 0.2);
+}
+
+/* =====================================================
+   TOOL GRID / CARDS
+===================================================== */
+.button-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  padding: 20px;
+}
+
+.button-container .icon {
+  margin-left: 10px;
+  font-size: 30px;
+  min-width: 25px;
+  text-align: center;
+}
+
+.glass-card {
+  cursor: pointer;
+  height: 120px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+}
+
+.glass-card .icon {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.glass-card .text {
+  font-size: 15px;
+  font-weight: 500;
+  text-align: center;
+  color: #fff;
+}
+
+/* =====================================================
+   TOOL PANELS
+===================================================== */
+.tool {
+  background: #34495e;
+  padding: 30px 20px;
+  margin: 20px auto;
+  width: 90%;
+  max-width: 500px;
+  border-radius: 12px;
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  position: relative;
+  display: none;
+}
+
+.tool.active {
+  display: block;
+}
+
+.tool h2 {
+  margin-top: 0;
+  color: #ecf0f1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tool input,
+.tool select {
+  padding: 10px;
+  font-size: 16px;
+  width: 90%;
+  margin-bottom: 10px;
+  border-radius: 5px;
+  border: 1px solid #7f8c8d;
+  background-color: #2c3e50;
+  color: #ecf0f1;
+}
+
+.tool button:not(.close-btn) {
+  background-color: #2660a3;
+  font-size: 16px;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 5px;
+  width: 100%;
+  transition: 0.3s ease;
+}
+
+.tool button:not(.close-btn):hover {
+  background-color: #1e5f84;
+}
+
+.tool button.close-btn {
+  background-color: #e74c3c;
+  margin-top: 15px;
+  width: 100%;
+  font-size: 16px;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 5px;
+}
+
+.tool button.close-btn:hover {
+  background-color: #c0392b;
+}
+
+/* =====================================================
+   CALCULATOR
+===================================================== */
+.calc-buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-gap: 10px;
+  margin-top: 10px;
+}
+
+.calc-buttons button {
+  padding: 10px;
+  font-size: 18px;
+  background-color: #16a085;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  transition: 0.3s ease;
+}
+
+.calc-buttons button:hover {
+  background-color: #1abc9c;
+}
+
+#clear_button {
+  margin-top: 10px;
+}
+
+#calcInput {
+  padding: 20px;
+  font-size: 24px;
+  width: 90%;
+  margin-bottom: 20px;
+  text-align: right;
+  background-color: #ecf0f1;
+  border: 1px solid #bdc3c7;
+  border-radius: 5px;
+  color: #34495e;
+}
+
+/* =====================================================
+   FIXED BUTTONS & NOTIFICATIONS
+===================================================== */
+#mobileShortcutBtn {
+  position: fixed;
+  top: 1px;
+  left: 1px;
+  background: none;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  font-size: 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  z-index: 1000;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+#notify {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  background-color: rgba(0, 0, 0, 0.75);
+  color: #fff;
+  padding: 15px 20px;
+  border-radius: 8px;
+  font-size: 16px;
+  z-index: 9999;
+  display: block;
+  max-width: 300px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+#notify button {
+  background: none;
+  border: none;
+  color: #ffaaaa;
+  font-size: 16px;
+  cursor: pointer;
+  float: right;
+  margin-left: 15px;
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+@media (max-width: 768px) {
+  #notify {
+    top: 40px;
+    left: 20px;
+  }
+
+  #notify button {
+    display: block;
+  }
+
+  #mobileShortcutBtn {
+    display: block;
+    top: 0.1px;
+    left: 1px;
+  }
+
+  .button-container button {
+    font-size: 14px;
+    padding: 10px;
+  }
+
+  .button-container .icon {
+    font-size: 68px;
+  }
+}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+.site-footer {
+  margin-top: auto;
+  padding: 30px 15px;
+  text-align: center;
+
+  background: rgba(20, 30, 40, 0.75);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 -8px 25px rgba(0, 0, 0, 0.45);
+}
+
+.footer-content h3 {
+  margin: 0;
+  font-size: 22px;
+  background: linear-gradient(90deg, #38bdf8, #a78bfa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.footer-tagline {
+  margin: 8px 0 16px;
+  font-size: 14px;
+  color: #cbd5f5;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 15px;
+}
+
+.footer-links a {
+  text-decoration: none;
+  font-size: 15px;
+  color: #e5e7eb;
+  padding: 6px 12px;
+  border-radius: 20px;
+  transition: 0.3s ease;
+
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.footer-links a:hover {
+  background: rgba(56, 189, 248, 0.25);
+  color: #ffffff;
+}
+
+.footer-copy {
+  font-size: 13px;
+  color: #9ca3af;
+}
+
+/* =====================================================
+   TOOL CONTAINER
+===================================================== */
+.tool-container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-bottom: 80px; /* space before footer */
+}

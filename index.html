@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Toolbox</title>
+    <link rel="stylesheet" href="index.css">
+    <script src="index.js"></script>
+<script>
+          
+         
+// Handle keyboard shortcuts for calculator and closing tools 
+    document.addEventListener("keydown", function (e) {
+      const calc = document.getElementById("calculator");
+      const input = document.getElementById("calcInput");
+  
+      if (calc.style.display === "block") {
+        const allowedKeys = "0123456789+-*/.";
+  
+        if (allowedKeys.includes(e.key)) {
+          input.value += e.key;
+        } else if (e.key === "Enter") {
+          e.preventDefault();
+          calculate();
+        } else if (e.key === "Backspace") {
+          input.value = input.value.slice(0, -1);
+        } else if (e.key === "Delete") {
+          clearCalc();
+        }
+      }
+  
+      if (e.key === "Escape") {
+        const tools = document.querySelectorAll(".tool");
+        tools.forEach(tool => {
+          if (tool.style.display === "block") {
+            closeTool(tool.id);
+          }
+        });
+      }
+    });
+  
+    // ========================== BASIC CALCULATOR ==========================
+  
+    function appendToCalc(value) {
+      document.getElementById("calcInput").value += value;
+    }
+  
+     function clearCalc() {
+      document.getElementById("calcInput").value = '';
+    }
+  
+    function calculate() {
+      const input = document.getElementById("calcInput").value;
+      try {
+        document.getElementById("calcInput").value = eval(input);
+      } catch {
+        document.getElementById("calcInput").value = "Error";
+      }
+    }
+
+    
+</script>
+</head>
+<body>
+
+<header>
+    <button id="mobileShortcutBtn" onclick="showNotification('Shortcuts Ways.<br><hr> Back = ESC.<br> Calculate = Enter.\nCut = Bsckspace.\nClear = Delete.\nyou can use keyboard Num-Pad')">⚙️ View Shortcuts</button>
+    <div id="notify">
+        <span id="notifyMessage"> ↑ Shortcuts:</span>
+        <button onclick="closeNotification()">✖</button>
+    </div>
+  
+    <h1 class="main-title">🛠️ My Toolbox</h1>
+</header>
+
+<div class="search-bar-container">
+    <input type="text" id="toolSearch" placeholder="🔍 Search tools..." onkeyup="filterTools()">
+</div>
+
+<div class="button-container" id="mainButtons">
+    <div class="glass-card" onclick="openTool('calculator')">
+        <span class="icon">🧮</span>
+        <span class="text">Calculator</span>
+    </div>
+
+    <div class="glass-card" onclick="openTool('temperatureConverter')">
+        <span class="icon">🌡️</span>
+        <span class="text">Temperature Converter</span>
+    </div>
+
+    <div class="glass-card" onclick="openTool('ageMeasure')">
+        <span class="icon">🎂</span>
+        <span class="text">Age Measure</span>
+    </div>
+
+    <div class="glass-card" onclick="openTool('moneyConverter')">
+        <span class="icon">💱</span>
+        <span class="text">Money Converter</span>
+    </div>
+
+    <div class="glass-card" onclick="openTool('lengthConverter')">
+        <span class="icon">📏</span>
+        <span class="text">Length Converter</span>
+    </div>
+
+    <div class="glass-card" onclick="openTool('volumeConverter')">
+        <span class="icon">🧪</span>
+        <span class="text">Volume Converter</span>
+    </div>
+
+    <div class="glass-card" onclick="openTool('rectangleArea')">
+        <span class="icon">⬛</span>
+        <span class="text">Area of Rectangle</span>
+    </div>
+
+    <div class="glass-card" onclick="openTool('triangleArea')">
+        <span class="icon">🔺</span>
+        <span class="text">Area of Triangle</span>
+    </div>
+
+    <div class="glass-card" onclick="openTool('circleArea')">
+    <span class="icon">⚪</span>
+    <span class="text">Area of Circle</span>
+    </div>
+
+    <div class="glass-card" onclick="openTool('weightConverter')">
+    <span class="icon">⚖️</span>
+    <span class="text">Weight Converter</span>
+    </div>
+
+    <div class="glass-card" onclick="openTool('speedConverter')">
+    <span class="icon">🏃‍♂️</span>
+    <span class="text">Speed Converter</span>
+    </div>
+
+    <div class="glass-card" onclick="openTool('timezoneConverter')">
+    <span class="icon">🕒</span>
+    <span class="text">Time Zone Converter</span>
+    </div>
+
+    <div class="glass-card" onclick="openTool('timerStopwatch')">
+    <span class="icon">⏱️</span>
+    <span class="text">Timer / Stopwatch</span>
+    </div>
+
+    <div class="glass-card" onclick="openTool('percentageCalc')">
+    <span class="icon">📊</span>
+    <span class="text">Percentage Calculator</span>
+    </div>
+
+    <div class="glass-card" onclick="openTool('loanCalculator')">
+    <span class="icon">🏦</span>
+    <span class="text">Loan Calculator (EMI)</span>
+    </div>
+
+    <div class="glass-card" onclick="openTool('discountCalc')">
+    <span class="icon">🏷️</span>
+    <span class="text">Discount Calculator</span>
+    </div>
+
+    <div class="glass-card" onclick="openTool('baseConverter')">
+    <span class="icon">🔢</span>
+    <span class="text">Base Converter</span>
+    </div>
+
+    <div class="glass-card" onclick="openTool('scientificCalculator')">
+    <span class="icon">🧠</span>
+    <span class="text">Scientific Calculator</span>
+    </div>
+
+    <div class="glass-card" onclick="openTool('factorialCalc')">
+    <span class="icon">❗</span>
+    <span class="text">Factorial Calculator</span>
+    </div>
+
+    <div class="glass-card" onclick="openTool('lcmHcfCalc')">
+    <span class="icon">➗</span>
+    <span class="text">LCM & HCF Finder</span>
+    </div>
+
+    <div class="glass-card" onclick="openTool('quadraticSolver')">
+    <span class="icon">📐</span>
+    <span class="text">Quadratic Solver</span>
+    </div>
+
+    <div class="glass-card" onclick="openTool('romanConverter')">
+    <span class="icon">🏛️</span>
+    <span class="text">Roman Numeral Converter</span>
+    </div>
+
+    <div class="glass-card" onclick="openTool('exponentRootCalc')">
+    <span class="icon">🔺</span>
+    <span class="text">Exponent & Root Calc</span>
+    </div>
+
+    <div class="glass-card" onclick="alert('Comming Soon, if you can suggest any tool plz, contact')">
+    <span class="icon">🔜</span>
+    <span class="text">Some Tools Comming Soon</span>
+    </div>
+
+
+  <!-- repeat same pattern for all tools -->
+</div>
+
+<div class="tool-container" id="toolContainer">
+    <!-- Calculator -->
+
+    <div id="calculator" class="tool">
+      <h2> Calculator</h2>
+      <!-- <button class="favorite-btn" onclick="toggleFavorite('calculator')" title="Add to Favorite">★ -->     
+      <input type="text" id="calcInput" disabled>
+      <div class="calc-buttons">
+        <button onclick="appendToCalc('1')">1</button>
+        <button onclick="appendToCalc('2')">2</button>
+        <button onclick="appendToCalc('3')">3</button>
+        <button onclick="appendToCalc('+')">+</button>
+        <button onclick="appendToCalc('4')">4</button>
+        <button onclick="appendToCalc('5')">5</button>
+        <button onclick="appendToCalc('6')">6</button>
+        <button onclick="appendToCalc('-')">-</button>
+        <button onclick="appendToCalc('7')">7</button>
+        <button onclick="appendToCalc('8')">8</button>
+        <button onclick="appendToCalc('9')">9</button>
+        <button onclick="appendToCalc('*')">*</button>
+        <button onclick="appendToCalc('0')">0</button>
+        <button onclick="appendToCalc('.')">.</button>
+        <button onclick="calculate()">=</button>
+        <button onclick="appendToCalc('/')">/</button>
+      </div>
+      <button onclick="clearCalc()" id="clear_button">Clear</button>
+      <button class="close-btn" onclick="closeTool('calculator')">Close</button>
+    </div>
+
+    <!-- Temperature Converter -->
+    <div id="temperatureConverter" class="tool">
+      <h2>Temperature Converter</h2>
+      <input type="number" id="tempInput" placeholder="Enter temperature">
+      <select id="tempScale">
+        <option value="CtoF">Celsius to Fahrenheit</option>
+        <option value="FtoC">Fahrenheit to Celsius</option>
+      </select>
+      <button onclick="convertTemperature()">Convert
+      <p id="tempResult"></p>
+      <button class="close-btn" onclick="closeTool('temperatureConverter')">Close
+    </div>
+
+    <!-- Age Measure -->
+    <div id="ageMeasure" class="tool">
+      <h2>Age Measure</h2>
+      <input type="date" id="birthDate">
+      <button onclick="calculateAge()">Calculate Age
+      <p id="ageResult"></p>
+      <button class="close-btn" onclick="closeTool('ageMeasure')">Close
+    </div>
+    <!-- Money Converter -->
+    <div id="moneyConverter" class="tool">
+        <h2>Money Converter</h2>
+        <input type="number" id="moneyInput" placeholder="Enter amount">
+        <select id="moneyScale">
+        <option value="USD_EUR">USD to EUR</option>
+        <option value="EUR_USD">EUR to USD</option>
+        <option value="USD_GBP">USD to GBP</option>
+        <option value="GBP_USD">GBP to USD</option>
+        <option value="USD_INR">USD to INR</option>
+        <option value="INR_USD">INR to USD</option>
+        </select>
+        <button onclick="convertMoney()">Convert</button>
+        <p id="moneyResult"></p>
+        <button class="close-btn" onclick="closeTool('moneyConverter')">Close
+    </div>
+  <div id="lengthConverter" class="tool">
+    <h2>Length Converter</h2>
+
+    <input type="number" id="lengthInput" placeholder="Enter length">
+
+    <select id="lengthScale">
+      <option value="m_to_km">Meters to Kilometers</option>
+      <option value="km_to_m">Kilometers to Meters</option>
+      <option value="cm_to_m">Centimeters to Meters</option>
+      <option value="m_to_cm">Meters to Centimeters</option>
+      <option value="inch_to_cm">Inches to Centimeters</option>
+      <option value="cm_to_inch">Centimeters to Inches</option>
+      <option value="ft_to_m">Feet to Meters</option>
+      <option value="m_to_ft">Meters to Feet</option>
+    </select>
+
+    <button onclick="convertLength()">Convert</button>
+
+    <p id="lengthResult"></p>
+
+    <button class="close-btn" onclick="closeTool('lengthConverter')">Close</button>
+  </div>
+
+    <div id="volumeConverter" class="tool">
+      <h2>Volume Converter</h2>
+      <input type="number" id="volumeInput" placeholder="Enter volume">
+      <select id="volumeScale">
+        <option value="l_to_ml">Liters to Milliliters</option>
+        <option value="ml_to_l">Milliliters to Liters</option>
+        <option value="l_to_gal">Liters to Gallons (US)</option>
+        <option value="gal_to_l">Gallons (US) to Liters</option>
+        <option value="m3_to_l">Cubic Meters to Liters</option>
+        <option value="l_to_m3">Liters to Cubic Meters</option>
+      </select>
+      <button onclick="convertVolume()">Convert
+      <p id="volumeResult"></p>
+      <button class="close-btn" onclick="closeTool('volumeConverter')">Close
+    </div>
+    <!-- Length Converter -->
+    <div id="lengthConverter" class="tool">
+      <h2>Length Converter</h2>
+      <input type="number" id="lengthInput" placeholder="Enter length">
+      <select id="lengthScale">
+        <option value="m_ft">Meters to Feet</option>
+        <option value="ft_m">Feet to Meters</option>
+        <option value="km_mi">Kilometers to Miles</option>
+        <option value="mi_km">Miles to Kilometers</option>
+      </select>
+      <button onclick="convertLength()">Convert
+      <p id="lengthResult"></p>
+      <button class="close-btn" onclick="closeTool('lengthConverter')">Close
+    </div>
+
+    <!-- Volume Converter -->
+    <div id="volumeConverter" class="tool">
+      <h2>Volume Converter</h2>
+      <input type="number" id="volumeInput" placeholder="Enter volume">
+      <select id="volumeScale">
+        <option value="l_ml">Liters to Milliliters</option>
+        <option value="ml_l">Milliliters to Liters</option>
+        <option value="l_gal">Liters to Gallons</option>
+        <option value="gal_l">Gallons to Liters</option>
+      </select>
+      <button onclick="convertVolume()">Convert
+      <p id="volumeResult"></p>
+      <button class="close-btn" onclick="closeTool('volumeConverter')">Close
+    </div>
+
+    <!-- Area of Rectangle -->
+    <div id="rectangleArea" class="tool">
+      <h2>Area of Rectangle</h2>
+      <input type="number" id="rectLength" placeholder="Enter length">
+      <input type="number" id="rectWidth" placeholder="Enter width">
+      <button onclick="calculateRectangleArea()">Calculate Area
+      <p id="rectangleResult"></p>
+      <button class="close-btn" onclick="closeTool('rectangleArea')">Close
+    </div>
+
+    <!-- Area of Triangle -->
+    <div id="triangleArea" class="tool">
+      <h2>Area of Triangle</h2>
+      <input type="number" id="triBase" placeholder="Enter base">
+      <input type="number" id="triHeight" placeholder="Enter height">
+      <button onclick="calculateTriangleArea()">Calculate Area
+      <p id="triangleResult"></p>
+      <button class="close-btn" onclick="closeTool('triangleArea')">Close
+    </div>
+
+    <!-- Area of Circle -->
+    <div id="circleArea" class="tool">
+      <h2>Area of Circle</h2>
+      <input type="number" id="circleRadius" placeholder="Enter radius">
+      <button onclick="calculateCircleArea()">Calculate Area
+      <p id="circleResult"></p>
+      <button class="close-btn" onclick="closeTool('circleArea')">Close
+    </div>
+
+    <!-- Weight Converter -->
+    <div id="weightConverter" class="tool">
+      <h2>Weight Converter</h2>
+      <input type="number" id="weightInput" placeholder="Enter weight">
+      <select id="weightScale">
+        <option value="kg_lb">Kilograms to Pounds</option>
+        <option value="lb_kg">Pounds to Kilograms</option>
+      </select>
+      <button onclick="convertWeight()">Convert
+      <p id="weightResult"></p>
+      <button class="close-btn" onclick="closeTool('weightConverter')">Close
+    </div>
+
+    <!-- Speed Converter -->
+    <div id="speedConverter" class="tool">
+      <h2>Speed Converter</h2>
+      <input type="number" id="speedInput" placeholder="Enter speed">
+      <select id="speedScale">
+        <option value="kph_mph">Km/h to Mph</option>
+        <option value="mph_kph">Mph to Km/h</option>
+      </select>
+      <button onclick="convertSpeed()">Convert
+      <p id="speedResult"></p>
+      <button class="close-btn" onclick="closeTool('speedConverter')">Close
+    </div>
+
+    <!-- Time Zone Converter -->
+    <div id="timezoneConverter" class="tool">
+      <h2>Time Zone Converter</h2>
+      <p>This tool currtly not workable, in future it will be repair.</p>
+      <button class="close-btn" onclick="closeTool('timezoneConverter')">Close
+    </div>
+
+    <!-- Timer / Stopwatch -->
+    <div id="timerStopwatch" class="tool">
+      <h2>Countdown Timer / Stopwatch</h2>
+      <p>This tool currtly not workable, in future it will be repair.</p>
+      <button class="close-btn" onclick="closeTool('timerStopwatch')">Close
+    </div>
+
+    <!-- Percentage Calculator -->
+    <div id="percentageCalc" class="tool">
+      <h2>Percentage Calculator</h2>
+      <input type="number" id="percPart" placeholder="Part">
+      <input type="number" id="percWhole" placeholder="Whole">
+      <button onclick="calculatePercentage()">Calculate
+      <p id="percResult"></p>
+      <button class="close-btn" onclick="closeTool('percentageCalc')">Close
+    </div>
+
+    <!-- Loan Calculator -->
+    <div id="loanCalculator" class="tool">
+      <h2>Loan Calculator (EMI)</h2>
+      <input type="number" id="loanAmount" placeholder="Loan Amount">
+      <input type="number" id="interestRate" placeholder="Annual Interest Rate (%)">
+      <input type="number" id="loanTerm" placeholder="Term (in months)">
+      <button onclick="calculateEMI()">Calculate EMI
+      <p id="loanResult"></p>
+      <button class="close-btn" onclick="closeTool('loanCalculator')">Close
+    </div>
+
+    <!-- Discount Calculator -->
+    <div id="discountCalc" class="tool">
+      <h2>Discount Calculator</h2>
+      <input type="number" id="originalPrice" placeholder="Original Price">
+      <input type="number" id="discountPercent" placeholder="Discount (%)">
+      <button onclick="calculateDiscount()">Calculate Discount
+      <p id="discountResult"></p>
+      <button class="close-btn" onclick="closeTool('discountCalc')">Close
+    </div>
+
+    <!-- Base Converter -->
+    <div id="baseConverter" class="tool">
+      <h2>Base Converter</h2>
+      <input type="text" id="baseInput" placeholder="Enter value">
+      <select id="baseType">
+        <option value="bin">Binary</option>
+        <option value="dec">Decimal</option>
+        <option value="hex">Hexadecimal</option>
+      </select>
+      <button onclick="convertBase()">Convert
+      <p id="baseResult"></p>
+      <button class="close-btn" onclick="closeTool('baseConverter')">Close
+    </div>
+    <!-- Scientific Calculator -->
+    <div id="scientificCalculator" class="tool">
+      <h2>Scientific Calculator</h2>
+      <input type="text" id="sciCalcInput" placeholder="Enter expression">
+      <button onclick="calculateScientific()" fontcolor="red">In Progress
+      <p id="sciCalcResult"></p>
+      <button class="close-btn" onclick="closeTool('scientificCalculator')">Close
+    </div>
+
+    <!-- Factorial Calculator -->
+    <div id="factorialCalc" class="tool">
+      <h2>Factorial Calculator</h2>
+      <input type="number" id="factorialInput" placeholder="Enter a number">
+      <button onclick="calculateFactorial()">Calculate
+      <p id="factorialResult"></p>
+      <button class="close-btn" onclick="closeTool('factorialCalc')">Close
+    </div>
+
+    <!-- LCM & HCF Calculator -->
+    <div id="lcmHcfCalc" class="tool">
+      <h2>LCM & HCF Finder</h2>
+      <input type="text" id="lcmHcfInput" placeholder="Enter numbers separated by commas">
+      <button onclick="calculateLcmHcf()">Calculate
+      <p id="lcmHcfResult"></p>
+      <button class="close-btn" onclick="closeTool('lcmHcfCalc')">Close
+    </div>
+
+    <!-- Quadratic Solver -->
+    <div id="quadraticSolver" class="tool">
+      <h2>Quadratic Equation Solver</h2>
+      <input type="number" id="quadA" placeholder="a">
+      <input type="number" id="quadB" placeholder="b">
+      <input type="number" id="quadC" placeholder="c">
+      <button onclick="solveQuadratic()">Solve
+      <p id="quadResult"></p>
+      <button class="close-btn" onclick="closeTool('quadraticSolver')">Close
+    </div>
+
+    <!-- Roman Numeral Converter -->
+    <div id="romanConverter" class="tool">
+      <h2>Roman Numeral Converter</h2>
+      <input type="number" id="romanInput" placeholder="Enter number (1-3999)">
+      <button onclick="convertToRoman()">Convert
+      <p id="romanResult"></p>
+      <button class="close-btn" onclick="closeTool('romanConverter')">Close
+    </div>
+
+    <!-- Exponent & Root Calculator -->
+    <div id="exponentRootCalc" class="tool">
+      <h2>Exponent & Root Calculator</h2>
+      <input type="number" id="baseNum" placeholder="Base">
+      <input type="number" id="expNum" placeholder="Exponent/Root">
+      <select id="expType">
+        <option value="power">Power (x^y)</option>
+        <option value="root">Root (x^(1/y))</option>
+      </select>
+      <button onclick="calculateExponentRoot()">Calculate
+      <p id="expResult"></p>
+      <button class="close-btn" onclick="closeTool('exponentRootCalc')">Close
+    </div>
+
+    <!-- add section -->
+</div>
+
+</body>
+</html>
+<footer class="site-footer">
+  <div class="footer-content">
+    <h3>Chaitanya Patil</h3>
+
+    <p class="footer-tagline">
+      Web Developer • Python • Creative Coding
+    </p>
+
+    <div class="footer-links">
+      <a href="https://chaitanyapatil-png.github.io/Portfolio/" target="_blank">🌐 Portfolio</a>
+      <a href="mailto:chaitanyapatil939@gmail.com">📧 chaitanyapatil939@gmail</a>
+      <a href="https://github.com/chaitanyapatil-png" target="_blank">💻 GitHub</a>
+      <a href="https://linkedin.com/in/chaitanya-patil-72268b28b" target="_blank">🔗 LinkedIn</a>
+    </div>
+
+    <p class="footer-copy">
+      © 2025 Chaitanya Patil. All rights reserved.
+    </p>
+  </div>
+</footer>
